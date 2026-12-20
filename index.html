@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Планировщик времени</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4a6fa5">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Планировщик</h1>
+  <div id="sync-status">…</div>
+</header>
+<main>
+  <section id="tab-today" class="active"></section>
+  <section id="tab-week"></section>
+  <section id="tab-year"></section>
+  <section id="tab-tips">
+    <h2>Советы по организации времени</h2>
+    <div id="personal-tips"></div>
+    <div class="tips-card"><h3>Метод Помодоро</h3><ul>
+      <li>25 минут работы → 5 минут отдыха</li><li>4 цикла → 15–30 минут перерыв</li>
+      <li>Отвлекающие мысли записывайте, а не обдумывайте</li>
+    </ul></div>
+    <div class="tips-card"><h3>Правило 2 минут</h3><ul>
+      <li>Если дело занимает менее 2 минут — делайте сразу</li>
+      <li>Иначе — планируйте на конкретное время</li>
+    </ul></div>
+    <div class="tips-card"><h3>Матрица Эйзенхауэра</h3><ul>
+      <li>Важно и срочно — делайте сейчас</li>
+      <li>Важно, не срочно — запланируйте</li>
+      <li>Не важно, срочно — делегируйте</li>
+      <li>Не важно, не срочно — уберите</li>
+    </ul></div>
+    <div class="tips-card"><h3>Режим и отдых</h3><ul>
+      <li>Ложитесь и вставайте в одно и то же время</li>
+      <li>Не планируйте учёбу позже 22:00</li>
+      <li>Делайте перерыв каждые 45–60 минут</li>
+    </ul></div>
+    <div class="tips-card"><h3>Планирование вечером</h3><ul>
+      <li>Планируйте завтрашний день с вечера</li>
+      <li>Определите 3 главные задачи на день</li>
+      <li>Оставляйте 20–30% времени на непредвиденное</li>
+    </ul></div>
+  </section>
+  <section id="tab-settings">
+    <h2>Настройки синхронизации</h2>
+    <div class="settings-block">
+      <label>URL воркера<input id="sync-url" placeholder="https://planner.xxx.workers.dev"></label>
+      <label>API-ключ<input id="sync-key" type="password" placeholder="секрет"></label>
+      <label>Ключ синхронизации (общий для 2 устройств)<input id="sync-bucket" placeholder="user1"></label>
+      <button id="btn-save-sync">Сохранить</button>
+      <button id="btn-force-sync">Синхронизировать сейчас</button>
+      <button id="btn-install" style="background:#27ae60;">Установить приложение</button>
+      <p id="sync-info" style="font-size:12px;color:#666;margin-top:8px;"></p>
+    </div>
+  </section>
+</main>
+<nav>
+  <button data-tab="today" class="active">Сегодня</button>
+  <button data-tab="week">Неделя</button>
+  <button data-tab="year">Год</button>
+  <button data-tab="tips">Советы</button>
+  <button data-tab="settings">Настройки</button>
+</nav>
+<div id="modal" class="hidden">
+  <div class="modal-content">
+    <h2 id="modal-title">Новая задача</h2>
+    <form id="task-form">
+      <label>Название<input type="text" id="f-title" required></label>
+      <label>Описание<textarea id="f-desc"></textarea></label>
+      <label>Дата<input type="date" id="f-date" required></label>
+      <label>Тип<select id="f-type">
+        <option value="task">Задача</option>
+        <option value="event">Мероприятие</option>
+        <option value="study">Учёба</option>
+      </select></label>
+      <label id="duration-wrap" class="hidden">Часы учёбы (0.5–7)<input type="number" id="f-duration" min="0.5" max="7" step="0.5"></label>
+      <label>Добавить файлы<input type="file" id="f-files" multiple></label>
+      <div id="files-preview"></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel">Отмена</button>
+        <button type="submit">Сохранить</button>
+        <button type="button" id="btn-delete" style="background:#e74c3c;color:#fff;">Удалить</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="crud.js"></script>
+<script src="tips.js"></script>
+<script src="sync.js"></script>
+</body>
+</html>
